@@ -26,6 +26,8 @@
             --accent-text: #291b3a;
             --dark: #373247;
             --dark-transparent: color-mix(in srgb, var(--dark), 50% transparent);
+            --dark-transparenter: color-mix(in srgb, var(--dark), 60% transparent);
+            --light-transparent: color-mix(in srgb, var(--bg1), 0% transparent);
         }
 
         html {
@@ -84,7 +86,7 @@
             filter: drop-shadow(1px -1px 0px var(--dark-transparent)) drop-shadow(-1px 1px 0px var(--dark-transparent));
         }
 
-        .links {
+        #links {
             display: flex;
             margin-top: 10px;
             word-spacing: 0px;
@@ -97,18 +99,36 @@
                 text-decoration: none;
             }
         }
+
+        #logo {
+            text-align-last: justify;
+            text-justify: inter-character;
+        }
+
+        #logo p {
+            margin-top: 0;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        #tagline {
+            font-weight: bold;
+            filter: drop-shadow(4px 4px 1px var(--dark-transparenter))
+        }
     </style>
     <script>
     </script>
 </head>
 <body>
     <main role="main">
-        <div class="logo">
+        <div id="logo">
             <img src="assets/wordmark.svg" alt="Anywhere Connection Corporation Logo" height="128"/>
+            <p>Anywhere Connection Corporation</p>
         </div>
         <hr />
-        <p><marquee>Building the next generation of video game experiences.</marquee></p>
-        <div class="links" id="links">
+        <p id="tagline">Building the next generation of video game experiences.</p>
+        <div id="links">
             <a href="https://github.com/anywhereco">github</a>
             <a href="https://heredita.net">heredita</a>
             <a href="https://minutes.accorp.net">meetings</a>

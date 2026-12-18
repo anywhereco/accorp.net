@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <meta property="og:title" content="Anywhere Connection Corporation - .hmp" />
+    <meta property="og:image" content="https://accorp.net/assets/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://accorp.net" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <title>Anywhere Connection Corporation - .hmp</title>
+    <style>
+        :root {
+            --bg1: #d2c7ed;
+            --bg2: #9d98bc;
+            --accent: #4d1796;
+            --accent-text: #291b3a;
+            --dark: #373247;
+            --dark-transparent: color-mix(in srgb, var(--dark), 50% transparent);
+            --dark-transparenter: color-mix(in srgb, var(--dark), 60% transparent);
+            --light-transparent: color-mix(in srgb, var(--bg1), 0% transparent);
+        }
+
+        html {
+            height: 100%;
+            font-size: 1.1rem;
+            background-image: linear-gradient(135deg, var(--bg1), var(--bg2));
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Atkinson Hyperlegible Next", monospace;
+            color: var(--dark);
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.8em;
+            text-align: center;
+        }
+
+        hr {
+            border: 0;
+            background: var(--accent);
+            overflow: visible;
+            text-align: center;
+            width: max(400px, min(50%, 600px));
+            height: 1px
+        }
+
+        p {
+            color: var(--accent-text)
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+            filter: drop-shadow(1px -1px 0px var(--dark-transparent)) drop-shadow(-1px 1px 0px var(--dark-transparent));
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0;
+            filter: drop-shadow(1px -1px 0px var(--dark-transparent)) drop-shadow(-1px 1px 0px var(--dark-transparent));
+        }
+    </style>
+</head>
+<h1 id="heredita-map-hmp-file-format-spec">Heredita map (<code>.hmp</code>) file format spec</h1>
+<h2 id="file-format">File format</h2>
+<p>The Heredita map file format is a ZIP archive with files specified in the file listing below. All text files are assumed to be encoded in UTF-8.</p>
+<h2 id="files">Files</h2>
+<h3 id="version-txt-required-">version.txt (required)</h3>
+<p>The data version of this file. The format is just &quot;x.y&quot;:</p>
+<ul>
+<li>if x increases, this is an incompatible version compared to version x-1.</li>
+<li>if y increases, this is generally compatible, however some extra data or files may be present. The extra data is safe to ignore as long as a program retains them when editing.</li>
+</ul>
+<p>Data version 1.10 is after data version 1.9.</p>
+<h3 id="basemap-png-required-">basemap.png (required)</h3>
+<p>The image of the base map. Note that water is transparent on the basemap.</p>
+<h3 id="data-json-required-">data.json (required)</h3>
+<p>has the following fields:</p>
+<h4 id="-created_with-string-"><code>created_with</code> (string)</h4>
+<p>Denotes the tool and version this map was first made in. The default is <code>Heredita &lt;version number&gt;</code>.</p>
+<h4 id="-last_edited_with-string-"><code>last_edited_with</code> (string)</h4>
+<p>Denotes the tool and version this map was last edited with. The default is <code>Heredita &lt;version number&gt;</code>.</p>
+<h4 id="-pixel_size-float-"><code>pixel_size</code> (float)</h4>
+<p>The pixel size of this map. For Heredita, this must be within 0.02-0.2, inclusive. This is in Heredita units, where the player has a diameter of 1. The default is <code>0.1</code>.</p>
+<h4 id="-h_wrap-and-v_wrap-booleans-"><code>h_wrap</code> and <code>v_wrap</code> (booleans)</h4>
+<p>Controls horizontal and vertical wrapping. The default for <code>h_wrap</code> is true and for <code>v_wrap</code> it is false.</p>
+<h4 id="calendar-object-">calendar (object)</h4>
+<p>A representation of the world&#39;s calendar.</p>
+<ul>
+<li><code>minutes_per_year</code>  (float): Real-world minutes per in-game year. The game will clamp values below <code>0.0005</code> on loading. Default: <code>12.0</code>.</li>
+<li><code>year</code>  (int): Current year. Negative values represent BC; year <code>0</code>  is skipped when advancing. Default: <code>1984</code>.</li>
+<li><code>month</code>  (int): 0-indexed month (<code>0</code>  = January through <code>11</code>  = December). Default: <code>0</code>.</li>
+<li><code>day</code>  (int): 1-indexed day of the month (<code>1</code>  up to the number of days in <code>month</code>  for <code>year</code>). Default: <code>1</code>.</li>
+<li><code>hour</code>  (int): Hour of the day (<code>0</code>–<code>23</code>). Default: <code>0</code>.</li>
+<li><code>minute</code>  (int): Minute of the hour (<code>0</code>–<code>59</code>). Default: <code>0</code>.</li>
+<li><code>second</code>  (float): Second of the minute (<code>0.0</code>–<code>60.0</code>, exclusive of <code>60.0</code>). Note that this may have fractional values. Default: <code>0.0</code>. </li>
+<li><code>paused</code>  (bool): Whether time progression is paused. Default: <code>false</code>.<h3 id="markings-json-required-">markings.json (required)</h3>
+A JSON object which has a list of marking objects for each type of marking. Heredita currently supports up to 8,192 markings per type [any additional markings will be silently dropped].
+There are currently the following marking types:</li>
+<li><code>city</code></li>
+<li><code>fort</code></li>
+</ul>
+<p>If a marking type is not present in the object, it may be treated as if it were there and contained an empty array.
+Each marking object has the following fields:</p>
+<ul>
+<li><code>id</code>  (Identifier): Unique identifier for the marking. This must be globally unique between all markings.</li>
+<li><code>position</code>  (Position): The position of the center of the marking.</li>
+<li><code>scale</code>  (float): Scale multiplier for the marking. Clamped to <code>0.1</code>–<code>5.0</code>, inclusive. Default: <code>1.0</code>.</li>
+<li><code>rotation</code>  (float): Rotation around the vertical axis in radians. Default: <code>0.0</code>.</li>
+<li><code>color</code>  (Color): The color of the marking. Alpha is ignored.</li>
+<li><code>name</code>  (string): Label displayed above the marking. At most 64 characters. Default is an empty string.<h3 id="texts-json-required-">texts.json (required)</h3>
+A JSON array of curved text label objects (<code>[]</code>  if there are none). Heredita currently supports up to 512 text labels.</li>
+</ul>
+<p>Each object has the following fields:</p>
+<ul>
+<li><code>id</code>  (Identifier): Unique identifier for the label.</li>
+<li><code>text</code>  (string): The label&#39;s text. Must contain non-whitespace characters and be at most 256 characters. Newlines (<code>\n</code>, <code>\r</code>) are replaced with spaces.</li>
+<li><code>size</code>  (float): Font size in map pixels. Clamped to <code>1.0</code>–<code>16.0</code>, inclusive. Default: <code>4.0</code>.</li>
+<li><code>color</code>  (Color): The color of this text. Alpha is ignored.</li>
+<li><code>points</code>  (array of 4 Positions): Control points defining a cubic Bezier curve, clamped to <code>[0, map_width]</code>  and <code>[0, map_height]</code>:<ul>
+<li><code>points[0]</code>: Start anchor point</li>
+<li><code>points[1]</code>: Start control handle</li>
+<li><code>points[2]</code>: End control handle</li>
+<li><code>points[3]</code>: End anchor point</li>
+<li>Curves shorter than <code>10.0</code>  map pixels (or shorter than the rendered text width) are automatically expanded/straightened on load in Heredita.<h3 id="overlays-folder-optional-">overlays (folder) (optional)</h3>
+Overlay IDs may be any valid Identifier type. To be valid, [id].png and [id].json files must match up perfectly (i.e. either both of them must exist or neither). If they do not match up, the overlay will be ignored. This folder may not be present if there are no overlays.
+Heredita currently only supports up to 32 overlays, and has the following restrictions:</li>
+</ul>
+</li>
+<li>Overlays must be at most 16 megapixels, and have at most 8,192 pixels to a side.</li>
+<li>The image file itself must be at most 16 megabytes.</li>
+<li>The total size of all overlay images must be below 64 megabytes.<h4 id="-id-png">(id).png</h4>
+The image of the overlay.<h4 id="-id-json">(id).json</h4>
+Contains the following fields:</li>
+<li><code>name</code> (string): The human-readable name of the overlay. At most 128 characters.</li>
+<li><code>opacity</code> (float): The opacity of the overlay, defaulting to 0.25. Note that users can still override this in gameplay, so this is the default opacity.</li>
+<li><code>filtering_mode</code> (string): can be either of <ul>
+<li><code>nearest</code>: scales pixels up to keep them as large blocks.</li>
+<li><code>linear</code>: scales pixels up with linear smoothing. This is the default.<h2 id="types">Types</h2>
+<h3 id="color">Color</h3>
+A Color type is an array of 3 or 4 floats, <code>[r, g, b, a?]</code>. Each of <code>r</code>/<code>g</code>/<code>b</code>/<code>a</code> should be between 0-1. If an alpha field is omitted, it is assumed to be <code>1.0</code>.<h3 id="position">Position</h3>
+A Position type is an array of two floats, <code>[x, y]</code>. The position is relative to the pixel grid, such that it will automatically scale with <code>pixel_size</code> changes. A position of <code>[0, 0]</code> corresponds to the top left corner of the basemap.<h3 id="identifier">Identifier</h3>
+An Identifier type is a non-empty string which only has characters in <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>_</code>, and <code>-</code>. They must be at most 128 characters long.</li>
+</ul>
+</li>
+</ul>
+</body>
+</html>
